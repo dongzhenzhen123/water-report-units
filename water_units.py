@@ -10,6 +10,7 @@ BASES = {
 }
 # Scales are milligrams per litre per unit.
 SCALE = {"ug/L":D("0.001"), "µg/L":D("0.001"), "μg/L":D("0.001"), "mg/L":D(1), "g/L":D(1000)}
+HARDNESS = {"gpg-US-as-CaCO3": D("64.79891") / D("3.785411784"), "mg/L-as-CaCO3": D(1)}
 def number(value):
     try:n=D(str(value))
     except InvalidOperation as e:raise ValueError("Supply a finite nonnegative number") from e
@@ -18,6 +19,10 @@ def number(value):
 
 def convert(value, from_unit, to_unit, *, from_basis=None, to_basis=None, density_kg_l=None):
     """Convert a concentration. ppm(w/w) requires sample density in kg/L."""
+    if from_unit in HARDNESS or to_unit in HARDNESS:
+        if from_unit not in HARDNESS or to_unit not in HARDNESS or from_basis or to_basis:
+            raise ValueError("Hardness requires CaCO3-equivalent units at both ends")
+        return number(value) * HARDNESS[from_unit] / HARDNESS[to_unit]
     scales=dict(SCALE)
     if "ppm(w/w)" in (from_unit,to_unit):
         if density_kg_l is None or number(density_kg_l)==0:raise ValueError("Positive density required for ppm(w/w)")

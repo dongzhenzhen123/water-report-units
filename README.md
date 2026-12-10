@@ -12,4 +12,6 @@ The first example gives 62.004 mg/L nitrate at the precision of the inputs. For 
 
 Mass-fraction ppm means mg/kg. Multiply mg/kg by measured density in kg/L to get mg/L. Use the lab report's reporting basis and round only when presenting a result. Detection-limit strings such as `<0.1` require separate treatment. Total nitrogen, total phosphorus and health-limit interpretations fall outside the supported analytes.
 
+For hardness already reported as calcium carbonate equivalents, run `python water_units.py 10 gpg-US-as-CaCO3 mg/L-as-CaCO3`. Ten grains per US gallon gives about 171.18 mg/L as CaCO3. The conversion uses 64.79891 mg per grain and 3.785411784 L per US liquid gallon. [Interactive hardness calculator](https://waterhabitsguide.com/resources/practical-guides/us-grains-per-gallon-water-hardness-calculator.html)
+
 Read an annotated water report example in [Water Habits Guide](https://waterhabitsguide.com/resources/practical-guides/nitrate-as-nitrogen-conversion.html). Use the [interactive orthophosphate converter](https://waterhabitsguide.com/resources/practical-guides/orthophosphate-as-p-to-po4-calculator.html) to check the phosphorus example. The JSON vectors include reference calculations and rejected inputs. MIT licensed.
