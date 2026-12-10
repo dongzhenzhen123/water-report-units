@@ -1,0 +1,17 @@
+[
+ {"value":"1","from_unit":"mg/L","to_unit":"ug/L","expected":"1000"},
+ {"value":"100","from_unit":"µg/L","to_unit":"mg/L","expected":"0.1"},
+ {"value":"0.003","from_unit":"g/L","to_unit":"μg/L","expected":"3000"},
+ {"value":"14.007","from_unit":"mg/L","to_unit":"mg/L","from_basis":"NO3-N","to_basis":"NO3","expected":"62.004"},
+ {"value":"62.004","from_unit":"mg/L","to_unit":"mg/L","from_basis":"NO3","to_basis":"NO3-N","expected":"14.007"},
+ {"value":"14.007","from_unit":"mg/L","to_unit":"mg/L","from_basis":"NO2-N","to_basis":"NO2","expected":"46.005"},
+ {"value":"30.974","from_unit":"mg/L","to_unit":"mg/L","from_basis":"PO4-P","to_basis":"PO4","expected":"94.970"},
+ {"value":"2","from_unit":"ppm(w/w)","to_unit":"mg/L","density_kg_l":"1.025","expected":"2.05"},
+ {"value":"1.025","from_unit":"mg/L","to_unit":"ppm(w/w)","density_kg_l":"1.025","expected":"1"},
+ {"value":"0","from_unit":"mg/L","to_unit":"mg/L","expected":"0"},
+ {"value":"1","from_unit":"ppm(w/w)","to_unit":"mg/L","error":true},
+ {"value":"1","from_unit":"mg/L","to_unit":"mg/L","from_basis":"NO3","to_basis":"NO2","error":true},
+ {"value":"-0.1","from_unit":"mg/L","to_unit":"mg/L","error":true},
+ {"value":"NaN","from_unit":"mg/L","to_unit":"mg/L","error":true},
+ {"value":"<0.1","from_unit":"mg/L","to_unit":"mg/L","error":true}
+]
