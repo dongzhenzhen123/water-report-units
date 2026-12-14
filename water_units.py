@@ -11,6 +11,12 @@ BASES = {
 # Scales are milligrams per litre per unit.
 SCALE = {"ug/L":D("0.001"), "µg/L":D("0.001"), "μg/L":D("0.001"), "mg/L":D(1), "g/L":D(1000)}
 HARDNESS = {"gpg-US-as-CaCO3": D("64.79891") / D("3.785411784"), "mg/L-as-CaCO3": D(1)}
+# Amount per meq/L on each of the three reporting scales.
+ALKALINITY = {
+    "meq/L-alkalinity": D(1),
+    "mg/L-alkalinity-as-CaCO3": D("50.043"),
+    "mg/L-HCO3-equivalent": D("61.016"),
+}
 def number(value):
     try:n=D(str(value))
     except InvalidOperation as e:raise ValueError("Supply a finite nonnegative number") from e
@@ -19,6 +25,12 @@ def number(value):
 
 def convert(value, from_unit, to_unit, *, from_basis=None, to_basis=None, density_kg_l=None):
     """Convert a concentration. ppm(w/w) requires sample density in kg/L."""
+    if from_unit in ALKALINITY or to_unit in ALKALINITY:
+        if from_unit not in ALKALINITY or to_unit not in ALKALINITY:
+            raise ValueError("Use alkalinity reporting units at both ends; hardness is a separate measurement")
+        if from_basis is not None or to_basis is not None or density_kg_l is not None:
+            raise ValueError("Alkalinity reporting units already specify the basis and volume")
+        return number(value) * ALKALINITY[to_unit] / ALKALINITY[from_unit]
     if from_unit in HARDNESS or to_unit in HARDNESS:
         if from_unit not in HARDNESS or to_unit not in HARDNESS or from_basis or to_basis:
             raise ValueError("Hardness requires CaCO3-equivalent units at both ends")
